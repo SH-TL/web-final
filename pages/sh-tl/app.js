@@ -15,7 +15,12 @@ async function loadPlusOne() {
     try {
         // 1. 주소 조립: 키는 위의 key를 넣고(공공데이터포털은 Encoding 키 그대로), 입력값은 encodeURIComponent로 감쌉니다.
         //    예(공공데이터포털 TourAPI 대전 관광지, 요청 값은 활용가이드 최신판에서 확인):
-        const keyword = "해리포터";
+        const keyword = document.getElementById("q").value.trim();
+        if (keyword === "") {
+            setState (result, "empty", "검색어를 입력해주세요");
+            return
+        }
+
         const url = "https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(keyword) + "&key=" + key;
         try {
             const data = await fetchJSON(url);
@@ -37,4 +42,4 @@ async function loadPlusOne() {
         setState(result, "error", "불러오지 못했습니다(" + err.message + ")");
     }
 }
-loadPlusOne();
+document.getElementById("q").addEventListener("input", loadPlusOne);
